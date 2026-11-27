@@ -13,4 +13,4 @@ AI builders like Lovable, Bolt and Replit get you to a working app fast. I fix w
 Flutter · Android · React · Next.js · TypeScript · Node.js · NestJS · MySQL · Redis · Docker
 
 ## Contact
-[LinkedIn](www.linkedin.com/in/ankitkumardonda) · [Book a free 15-minute look](paste your Cal.com link after Day 2)
+[LinkedIn](https://www.linkedin.com/in/ankitkumardonda)
