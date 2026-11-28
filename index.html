@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ankit Donda | Security health check for AI-built apps</title>
+<meta name="description" content="Fixed-price health check for apps built with Lovable, Bolt, Replit and Supabase. Written report in 3 business days. Senior Software Engineer, 8+ years.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Security health check for AI-built apps, $199">
+<meta property="og:description" content="Find what a stranger could see and do in your Lovable, Bolt or Replit app before launch. Written report in 3 business days.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Security health check for AI-built apps, $199">
+<meta name="twitter:description" content="Written report in 3 business days, or you don't pay.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eceff3; --sheet:#ffffff; --ink:#0e1726; --mid:#44506a; --line:#c9d1dc;
+  --marker:#ffd84d; --alert:#b3261e; --warn:#a65b00; --ok:#1b6e4b;
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17.5px/1.62 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(2.5rem,6.2vw,4.7rem);font-weight:800}
+h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:700;margin-bottom:12px}
+h3{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 14px;max-width:62ch}
+.mark{background:linear-gradient(transparent 58%,var(--marker) 58%)}
+
+/* top bar */
+.bar{padding:18px 0}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.name{font-family:var(--display);font-weight:800;font-size:1.15rem;text-decoration:none}
+.bar nav{display:flex;gap:22px;font-size:15px;font-weight:500}
+.bar nav a{text-decoration:none;color:var(--mid)}
+.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:14px 24px;border-radius:6px;border:2px solid var(--ink);transition:background .15s,color .15s}
+.btn:hover{background:var(--marker);color:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{padding:44px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.hero .sub{font-size:1.2rem;color:var(--mid);margin:22px 0 28px;max-width:34em}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .fine{font-size:14.5px;color:var(--mid);margin-top:18px}
+
+/* inspected app */
+.inspect{position:relative}
+.browser{background:var(--sheet);border:2px solid var(--ink);border-radius:10px;overflow:hidden;box-shadow:8px 8px 0 var(--ink)}
+.browser .top{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--paper)}
+.browser .top i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink);display:block}
+.browser .top span{margin-left:10px;font-size:12.5px;color:var(--mid);background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:2px 12px}
+.app{position:relative;padding:22px 24px 26px;min-height:330px}
+.app .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.app .logo{font-family:var(--display);font-weight:800;font-size:1.1rem}
+.app .admin{font-size:13px;color:var(--mid);text-decoration:underline;text-underline-offset:3px}
+.app h4{font-family:var(--display);font-size:1.5rem;margin:0 0 14px}
+.field{border:1.5px solid var(--line);border-radius:6px;padding:10px 12px;font-size:14.5px;color:var(--mid);margin-bottom:10px;background:#fafbfc}
+.paybtn{display:block;text-align:center;background:var(--ink);color:#fff;border-radius:6px;padding:12px;font-weight:600;font-size:15px;margin-top:6px}
+.pin{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:var(--marker);font:700 15px/1 var(--display);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .15s}
+.pin:hover{transform:scale(1.12)}
+.pin[aria-pressed="true"]{background:var(--ink);color:var(--marker)}
+.pin.p1{right:12px;bottom:12px}
+.pin.p2{right:14px;top:112px}
+.pin.p3{right:14px;top:18px}
+.pin.p4{right:14px;bottom:60px}
+.finding{margin-top:26px;background:var(--sheet);border:2px solid var(--ink);border-radius:10px;padding:18px 20px;min-height:176px}
+.sev{display:inline-block;font-weight:700;font-size:13px;padding:2px 9px;border-radius:4px;color:#fff;margin-bottom:8px}
+.sev.crit{background:var(--alert)}.sev.imp{background:var(--warn)}.sev.nice{background:var(--ok)}
+.finding h3{margin-bottom:6px}
+.finding p{margin:0 0 8px;font-size:15.5px}
+.finding .fix{color:var(--mid)}
+.hint{font-size:14px;color:var(--mid);margin:12px 0 0}
+
+/* sections */
+section{padding:72px 0;border-top:2px solid var(--ink)}
+.intro{max-width:640px;margin-bottom:34px}
+.intro p{color:var(--mid)}
+
+/* ledger */
+.ledger{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.1fr 1.6fr 1.2fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row b{font-family:var(--display);font-size:1.15rem;letter-spacing:-.01em}
+.row span{color:var(--mid);font-size:16px}
+.row em{font-style:normal;font-weight:600;font-size:16px}
+.cols{font-size:14px;color:var(--mid);display:grid;grid-template-columns:1.1fr 1.6fr 1.2fr;gap:28px;padding:0 0 10px}
+
+/* self check */
+.check{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.q{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.q input{width:22px;height:22px;margin-top:2px;accent-color:var(--ink);flex:none}
+.result{position:sticky;top:20px;background:var(--sheet);border:2px solid var(--ink);border-radius:10px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.result .big{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:1}
+.result .big small{font-size:1.2rem;color:var(--mid);font-weight:600}
+.result p{margin:12px 0 18px;font-size:16px}
+.result .note{font-size:13.5px;color:var(--mid);margin:14px 0 0}
+
+/* report */
+.report{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+.paper{background:var(--sheet);border:2px solid var(--ink);border-radius:4px;padding:30px 30px 22px;box-shadow:8px 8px 0 var(--ink);transform:rotate(.6deg)}
+.paper .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mid);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
+.paper h3{margin:6px 0 10px;font-size:1.3rem}
+.paper dl{margin:0 0 18px}
+.paper dt{font-weight:600;font-size:14px;color:var(--mid);margin-top:10px}
+.paper dd{margin:2px 0 0;font-size:15.5px}
+.paper hr{border:0;border-top:1px dashed var(--line);margin:18px 0}
+.gets{list-style:none;padding:0;margin:0}
+.gets li{padding:14px 0;border-bottom:1px solid var(--line)}
+.gets b{display:block;font-family:var(--display);font-size:1.12rem;letter-spacing:-.01em}
+.gets span{color:var(--mid);font-size:16px}
+
+/* services */
+.ladder{border-top:2px solid var(--ink)}
+.rung{display:grid;grid-template-columns:1.3fr 2.2fr auto;gap:28px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.rung b{font-family:var(--display);font-size:1.3rem;letter-spacing:-.015em}
+.rung span{color:var(--mid);font-size:16px}
+.rung .pr{font-family:var(--display);font-weight:800;font-size:1.7rem;text-align:right;white-space:nowrap}
+.rung .pr small{font-family:var(--body);font-weight:500;font-size:14px;color:var(--mid)}
+.rung.main{background:var(--marker);margin:0 -16px;padding:22px 16px;border-bottom:2px solid var(--ink)}
+.rung.main span{color:var(--ink)}
+.rung.main .pr small{color:var(--ink)}
+
+/* timeline */
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid var(--ink);margin-left:6px}
+.timeline li{position:relative;padding:0 0 30px 30px}
+.timeline li::before{content:"";position:absolute;left:-11px;top:6px;width:19px;height:19px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.timeline li:last-child{padding-bottom:0}
+.timeline li:last-child::before{background:var(--marker)}
+.timeline b{font-family:var(--display);font-size:1.2rem;display:block;letter-spacing:-.01em}
+.timeline span{color:var(--mid);font-size:16px;display:block;max-width:56ch}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.guarantee{background:var(--ink);color:#fff;border-radius:10px;padding:28px}
+.guarantee h3{color:var(--marker);margin-bottom:8px;font-size:1.5rem}
+.guarantee p{margin:0;font-size:17px}
+
+/* about */
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stack span{border:1.5px solid var(--ink);border-radius:30px;padding:3px 14px;font-size:14.5px;font-weight:500}
+.limits{border:2px dashed var(--ink);border-radius:8px;padding:18px 20px;margin-top:22px;font-size:15.5px}
+
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.15rem;letter-spacing:-.01em}
+details p{margin:10px 0 0;color:var(--mid)}
+
+.final{background:var(--ink);color:#fff;border-top:0}
+.final h2{color:#fff;max-width:14em}
+.final p{color:#cfd6e3}
+.final .btn{background:var(--marker);color:var(--ink);border-color:var(--marker)}
+.final .btn:hover{background:#fff;border-color:#fff}
+.final .btn.alt{background:transparent;color:#fff;border-color:#fff}
+.final .btn.alt:hover{background:#fff;color:var(--ink)}
+.final .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+footer{padding:26px 0 90px;font-size:14.5px;color:var(--mid)}
+.sticky{display:none}
+
+@media (max-width:900px){
+  .hero-grid,.check,.report,.two,.about{grid-template-columns:1fr;gap:34px}
+  .bar nav{display:none}
+  .row,.cols{grid-template-columns:1fr;gap:6px}
+  .cols{display:none}
+  .rung{grid-template-columns:1fr auto;gap:6px 16px}
+  .rung span{grid-column:1 / -1;order:3}
+  .result{position:static}
+  .paper{transform:none}
+  section{padding:54px 0}
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:2px solid var(--ink);padding:10px 16px;z-index:5}
+  .sticky .btn{display:block;text-align:center;padding:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a class="name" href="#top">Ankit Donda</a>
+  <nav aria-label="Main"><a href="#missed">What gets missed</a><a href="#selfcheck">Self-check</a><a href="#report">Sample report</a><a href="#work">Past work</a><a href="#pricing">Pricing</a><a href="#faq">Questions</a></nav>
+  <a class="btn" data-mail href="mailto:ankitkumardonda@gmail.com">Book a health check</a>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>Your app works. Find out what a stranger could <span class="mark">see and do</span> before launch.</h1>
+    <p class="sub">I review apps built with Lovable, Bolt, Replit and Supabase for exposed keys, open data and broken payments. Fixed $199. Written report in 3 business days.</p>
+    <div class="actions">
+      <a class="btn" data-mail href="mailto:ankitkumardonda@gmail.com">Book a $199 health check</a>
+      <a class="btn alt" href="#selfcheck">Take the 6-question self-check</a>
+    </div>
+    <p class="fine">Senior Software Engineer. 8+ years shipping mobile, web and backend products for real clients.</p>
+  </div>
+
+  <div class="inspect">
+    <div class="browser" aria-label="Example app under review">
+      <div class="top"><i></i><i></i><i></i><span>yourapp.com/signup</span></div>
+      <div class="app">
+        <div class="head"><span class="logo">YourApp</span><span class="admin">Admin</span></div>
+        <h4>Create your account</h4>
+        <div class="field">Email address</div>
+        <div class="field">Password</div>
+        <span class="paybtn">Start plan for $29</span>
+        <button class="pin p3" data-i="2" aria-pressed="false" aria-label="Finding: admin screen">!</button>
+        <button class="pin p2" data-i="1" aria-pressed="false" aria-label="Finding: open database">!</button>
+        <button class="pin p4" data-i="3" aria-pressed="false" aria-label="Finding: unverified payments">!</button>
+        <button class="pin p1" data-i="0" aria-pressed="true" aria-label="Finding: key in page code">!</button>
+      </div>
+    </div>
+    <div class="finding" id="finding" aria-live="polite"></div>
+    <p class="hint">An example app. Press a marker to see what a review finds.</p>
+  </div>
+</div></div>
+
+<section id="missed"><div class="wrap">
+  <div class="intro">
+    <h2>What AI builders leave behind</h2>
+    <p>They get you to a working app fast. The problems below do not show up in a demo, so nobody notices until a stranger does.</p>
+  </div>
+  <div class="cols"><span>Where it hides</span><span>How it shows up</span><span>What it can cost you</span></div>
+  <div class="ledger">
+    <div class="row"><b>Secret keys in the page</b><span>A key meant for your server ends up in the JavaScript every visitor downloads.</span><em>Someone else runs up your bill or reads your data.</em></div>
+    <div class="row"><b>Database rules left open</b><span>Supabase Row Level Security is off or too loose on one or more tables.</span><em>Users can read other users' records.</em></div>
+    <div class="row"><b>Permissions only on screen</b><span>The admin page is hidden in the interface, but the server never checks who is asking.</span><em>Anyone who finds the address can use it.</em></div>
+    <div class="row"><b>Payments nobody verifies</b><span>The app trusts a payment message without checking it came from Stripe.</span><em>Free upgrades and wrong order states.</em></div>
+    <div class="row"><b>Deploy settings that leak</b><span>Debug output, test keys in production, or settings that differ between environments.</span><em>Errors you can't explain, details you didn't mean to share.</em></div>
+    <div class="row"><b>Credits burning in loops</b><span>The same call fires again and again from the front end.</span><em>A bigger monthly bill with no new users.</em></div>
+  </div>
+</div></section>
+
+<section id="selfcheck"><div class="wrap check">
+  <div>
+    <h2>Six questions about your app</h2>
+    <p style="color:var(--mid)">Tick everything that is true. It takes a minute and nothing is sent anywhere.</p>
+    <label class="q"><input type="checkbox"><span>I have never looked at what my app sends to the browser.</span></label>
+    <label class="q"><input type="checkbox"><span>I'm not sure Row Level Security is on for every table.</span></label>
+    <label class="q"><input type="checkbox"><span>Some pages or buttons are hidden for non-admins, but I haven't tested the server directly.</span></label>
+    <label class="q"><input type="checkbox"><span>I take payments and haven't checked that webhooks are verified.</span></label>
+    <label class="q"><input type="checkbox"><span>I pasted a secret key into an AI chat or a project file and never replaced it.</span></label>
+    <label class="q"><input type="checkbox"><span>I'm launching, or already have paying users, within 30 days.</span></label>
+  </div>
+  <aside class="result" aria-live="polite">
+    <div class="big"><span id="score">0</span><small> of 6 true</small></div>
+    <p id="verdict">Tick what applies. You'll see what I'd do next.</p>
+    <a class="btn" id="checkcta" data-mail href="mailto:ankitkumardonda@gmail.com">Send me these answers</a>
+    <p class="note">This is a set of warning signs, not a diagnosis. Only a review of the app shows what is really there.</p>
+  </aside>
+</div></section>
+
+<section id="report"><div class="wrap report">
+  <div>
+    <h2>What you get is a report you can act on</h2>
+    <p style="color:var(--mid)">Every problem is ranked, explained in plain words and paired with the exact fix, so you or any developer can act on it.</p>
+    <ul class="gets">
+      <li><b>Ranked findings</b><span>Critical, Important or Nice to have, so you know what to fix first.</span></li>
+      <li><b>A fix for each one</b><span>What to change and roughly how long it takes.</span></li>
+      <li><b>A priced fix plan</b><span>If you want me to do the work, each item has a price.</span></li>
+      <li><b>A 15-minute walkthrough call</b><span>Optional. I go through the report with you.</span></li>
+    </ul>
+  </div>
+  <div class="paper" aria-label="Example of a finding from a report">
+    <div class="meta"><span>Health check report</span><span>Example, for a made-up app</span></div>
+    <span class="sev crit">Critical</span>
+    <h3>A secret key is visible in the page code</h3>
+    <dl>
+      <dt>Where I found it</dt><dd>In the JavaScript file the app sends to every visitor, in the payment setup.</dd>
+      <dt>What can happen</dt><dd>Anyone can copy the key and make payment requests as your business.</dd>
+      <dt>How to fix it</dt><dd>Move that call to a server function, replace the key in the Stripe dashboard because it is already exposed, then redeploy.</dd>
+      <dt>Effort</dt><dd>About 1 to 2 hours.</dd>
+    </dl>
+    <hr>
+    <span class="sev imp">Important</span>
+    <h3>Orders table readable by any signed-in user</h3>
+    <p style="margin:0;font-size:15px;color:var(--mid)">Row Level Security is off. Turn it on and add a rule that limits each user to their own orders.</p>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="intro">
+    <h2>Products I've built and shipped</h2>
+    <p>These are full product builds for real businesses, not security reviews. They show the code and systems I work in every day.</p>
+  </div>
+  <div class="ledger">
+    <div class="row"><b>SeaFreshh</b><span>Seafood marketplace with customer app and admin system.</span><em><a href="https://seafreshh.com">seafreshh.com</a></em></div>
+    <div class="row"><b>Residieons</b><span>Real estate CRM for sales tracking and follow-ups.</span><em><a href="https://residieons.com">residieons.com</a></em></div>
+    <div class="row"><b>Calcue ERP</b><span>Cloud ERP that brings operations into one system.</span><em><a href="https://calcue.com">calcue.com</a></em></div>
+    <div class="row"><b>Basil POS</b><span>Restaurant point-of-sale for checkout and menu handling.</span><em><a href="https://posbasil.com">posbasil.com</a></em></div>
+    <div class="row"><b>Virtual Site Inspections</b><span>Field inspection platform for faster reporting.</span><em><a href="https://virtualsiteinspections.com">virtualsiteinspections.com</a></em></div>
+    <div class="row"><b>Zibma School Management</b><span>School ERP with parent communication.</span><em><a href="https://zibma.com">zibma.com</a></em></div>
+  </div>
+  <p style="margin-top:18px"><a href="https://iamankitdonda.github.io/portfolio/">See the full portfolio</a></p>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="intro">
+    <h2>Prices are fixed before we start</h2>
+    <p>Start with the health check. If you want the problems fixed, the $199 is credited toward a fix sprint booked within 30 days.</p>
+  </div>
+  <div class="ladder">
+    <div class="rung"><b>Free 15-minute look</b><span>Three specific findings on your live app, by message. Only with your permission.</span><div class="pr">$0</div></div>
+    <div class="rung main"><b>Health check</b><span>Full review and written report in 3 business days. The best first step.</span><div class="pr">$199 <small>fixed</small></div></div>
+    <div class="rung"><b>Urgent fix</b><span>One serious problem fixed fast: a leaked key, broken login or broken payments. 24 to 48 hours.</span><div class="pr">$250 <small>fixed</small></div></div>
+    <div class="rung"><b>Fix sprint</b><span>The top three findings fixed and tested, with a handover note. 5 to 7 days.</span><div class="pr">$950 <small>fixed</small></div></div>
+    <div class="rung"><b>Launch sprint</b><span>Make the app ready for real users: security, login, payments, deploy and monitoring. 2 to 3 weeks.</span><div class="pr">$1,800+ <small>quoted</small></div></div>
+    <div class="rung"><b>Care plan</b><span>Monitoring, small fixes and priority replies after launch.</span><div class="pr">$350 <small>a month</small></div></div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap two">
+  <div>
+    <h2>How a health check runs</h2>
+    <p style="color:var(--mid);margin-bottom:28px">Four steps. You always know where things stand.</p>
+    <ol class="timeline">
+      <li><b>Before we start</b><span>You send read-only access to your code (or an export), the live link and a test login. I send the invoice.</span></li>
+      <li><b>Business day 1</b><span>I review what the browser receives, the code and the database rules.</span></li>
+      <li><b>Business day 2</b><span>I confirm each issue by reproducing it, then write the fix for it.</span></li>
+      <li><b>Business day 3</b><span>You receive the written report. The walkthrough call is optional.</span></li>
+    </ol>
+  </div>
+  <div>
+    <div class="guarantee">
+      <h3>My guarantee</h3>
+      <p>Your report arrives within 3 business days of payment and access, or you don't pay.</p>
+    </div>
+    <div class="limits"><b>What this is not.</b> It is a practical review, not a formal penetration test or a compliance audit. The report says plainly what I checked and what I did not. I never need your passwords or private keys.</div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>Who's looking at your app</h2>
+    <p>I'm Ankit, a Senior Software Engineer with 8+ years of building and shipping mobile, web and backend products for real clients. I've worked across Flutter and Android apps, React and Next.js front ends and Node.js back ends, including login, APIs, databases and deployment.</p>
+    <p>I read the code your AI tool wrote and fix it properly instead of guessing. I work with founders in the US, UK, Europe and Australia.</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:12px">Stack I work in</h3>
+    <div class="stack"><span>Flutter</span><span>Android</span><span>React</span><span>Next.js</span><span>TypeScript</span><span>Node.js</span><span>NestJS</span><span>MySQL</span><span>Redis</span><span>Docker</span><span>Supabase</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 style="margin-bottom:22px">Questions</h2>
+  <details><summary>Why not ask the AI tool to fix it?</summary><p>The tool that wrote the code only sees its own project. A review looks at what a visitor's browser actually receives and what the server accepts, which is where these problems show up.</p></details>
+  <details><summary>Which tools do you work with?</summary><p>Apps built with Lovable, Bolt, Replit, Base44, v0 or Cursor, plus the services behind them, mainly Supabase, Firebase and Stripe.</p></details>
+  <details><summary>Do you need my passwords?</summary><p>No. I need read-only access to the code or an export, the live link and a test login. If I find a secret in your code, I tell you to replace it.</p></details>
+  <details><summary>What if you find nothing serious?</summary><p>The report says so and lists what I checked, so you have a clear written answer before launch.</p></details>
+  <details><summary>Will you tell me to rebuild everything?</summary><p>No. The report shows what to fix first and what can wait, and why.</p></details>
+  <details><summary>Can you fix the problems as well?</summary><p>Yes. After the report I can fix the top problems in a fix sprint, and the $199 is credited if you book within 30 days.</p></details>
+</div></section>
+
+<section class="final" id="contact"><div class="wrap">
+  <h2>Tell me what you built and what worries you.</h2>
+  <p>One message is enough. I reply with whether a health check makes sense for your app.</p>
+  <div class="actions">
+    <a class="btn" data-mail href="mailto:ankitkumardonda@gmail.com">Book a $199 health check</a>
+    <a class="btn alt" href="https://www.linkedin.com/in/ankitkumardonda">LinkedIn</a>
+    <a class="btn alt" href="https://x.com/iamankitdonda">X</a>
+    <a class="btn alt" href="https://github.com/IAmAnkitDonda">GitHub</a>
+  </div>
+  <p style="margin-top:22px">Or write to <strong id="emailtext">ankitkumardonda@gmail.com</strong></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Ankit Donda. Senior Software Engineer. Prices in US dollars. Based in India.</div></footer>
+<div class="sticky"><a class="btn" data-mail href="mailto:ankitkumardonda@gmail.com">Book a $199 health check</a></div>
+
+<script>
+const EMAIL = "ankitkumardonda@gmail.com";
+const SUBJECT = "App health check";
+
+/* all email buttons use the one address above */
+function setMail(body){
+  document.querySelectorAll('[data-mail]').forEach(a=>{
+    let b = (a.id==='checkcta' && body) ? body : "Hi Ankit,\n\nMy app is built with: \nWhat worries me: \nLive link: \n";
+    a.href = "mailto:"+EMAIL+"?subject="+encodeURIComponent(SUBJECT)+"&body="+encodeURIComponent(b);
+  });
+}
+setMail();
+document.getElementById('emailtext').textContent = EMAIL;
+
+/* inspected example app */
+const F = [
+ {s:"crit",l:"Critical",t:"A secret key is in the page code",p:"A key meant for your server sits in the JavaScript every visitor downloads.",f:"Fix: move the call to a server function and replace the key."},
+ {s:"crit",l:"Critical",t:"Any user can read other users' records",p:"Row Level Security is off on the table that holds user data.",f:"Fix: turn on Row Level Security and limit each user to their own rows."},
+ {s:"imp",l:"Important",t:"The admin screen is hidden, not locked",p:"The link is removed from the interface, but the server accepts the request from anyone.",f:"Fix: check the user's role on the server for every admin action."},
+ {s:"imp",l:"Important",t:"Payment confirmations are not verified",p:"The app marks an order as paid without checking the message came from Stripe.",f:"Fix: verify the webhook signature before updating the order."}
+];
+const box = document.getElementById('finding');
+const pins = document.querySelectorAll('.pin');
+function show(i){
+  const x = F[i];
+  box.innerHTML = '<span class="sev '+x.s+'">'+x.l+'</span><h3>'+x.t+'</h3><p>'+x.p+'</p><p class="fix">'+x.f+'</p>';
+  pins.forEach(p=>p.setAttribute('aria-pressed', p.dataset.i==i ? 'true':'false'));
+}
+pins.forEach(p=>p.addEventListener('click',()=>show(+p.dataset.i)));
+show(0);
+
+/* self-check */
+const boxes = document.querySelectorAll('.q input');
+const labels = [...document.querySelectorAll('.q span')].map(s=>s.textContent);
+const score = document.getElementById('score');
+const verdict = document.getElementById('verdict');
+function update(){
+  const on = [...boxes].map((b,i)=>b.checked?labels[i]:null).filter(Boolean);
+  const n = on.length;
+  score.textContent = n;
+  verdict.textContent =
+    n===0 ? "Tick what applies. You'll see what I'd do next." :
+    n<=2 ? "A couple of warning signs. A health check is a cheap way to confirm they are nothing." :
+    n<=4 ? "Several warning signs. I would review the app before you add more users or take more payments." :
+           "Many warning signs. Book a review before you launch or grow.";
+  const body = "Hi Ankit,\n\nMy app is built with: \nLive link: \n\nFrom your self-check, these are true for my app:\n- "+(on.join("\n- ")||"(none ticked)")+"\n";
+  setMail(body);
+}
+boxes.forEach(b=>b.addEventListener('change',update));
+</script>
+</body>
+</html>
